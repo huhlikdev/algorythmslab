@@ -4,6 +4,7 @@
 #include <string.h>
 #include <math.h>
 
+// e через ряд: e = sum 1/n!
 double e_series(double e) {
     double s = 1, t = 1;
     for (int n = 1; t > e; n++) {
@@ -13,6 +14,7 @@ double e_series(double e) {
     return s;
 }
 
+// e через предел: e = lim (1 + 1/n)^n
 double e_limit(double e) {
     double p = 0, c = 2;
     for (int n = 1; fabs(c - p) > e; ) {
@@ -23,6 +25,7 @@ double e_limit(double e) {
     return c;
 }
 
+// e как решение уравнения ln x = 1
 double e_eq(double e) {
     double x = 2;
     while (fabs(log(x) - 1) > e)
@@ -30,6 +33,7 @@ double e_eq(double e) {
     return x;
 }
 
+// pi через ряд: pi = 4 * sum (-1)^(n-1)/(2n-1)
 double pi_series(double e) {
     double s = 0, t;
     int n = 1;
@@ -41,6 +45,7 @@ double pi_series(double e) {
     return s;
 }
 
+// pi через предел (формула с факториалами)
 double pi_limit(double e) {
     double p = 0, c = 0;
     for (int n = 2; fabs(c - p) > e; ) {
@@ -51,6 +56,7 @@ double pi_limit(double e) {
     return c;
 }
 
+// pi как решение уравнения cos x = -1
 double pi_eq(double e) {
     double x = 3;
     while (fabs(cos(x) + 1) > e)
@@ -58,6 +64,7 @@ double pi_eq(double e) {
     return x;
 }
 
+// ln 2 через ряд: ln 2 = sum (-1)^(n-1)/n
 double ln2_series(double e) {
     double s = 0, t;
     for (int n = 1; (t = ((n % 2) ? 1.0 : -1.0) / n), fabs(t) > e; n++)
@@ -65,6 +72,7 @@ double ln2_series(double e) {
     return s;
 }
 
+// ln 2 через предел: ln 2 = lim n(2^(1/n) - 1)
 double ln2_limit(double e) {
     double p = 0, c = 0;
     for (int n = 2; fabs(c - p) > e; ) {
@@ -75,6 +83,7 @@ double ln2_limit(double e) {
     return c;
 }
 
+// ln 2 как решение уравнения e^x = 2
 double ln2_eq(double e) {
     double x = 0.5;
     while (fabs(exp(x) - 2) > e)
@@ -82,6 +91,7 @@ double ln2_eq(double e) {
     return x;
 }
 
+// sqrt(2) через бесконечное произведение
 double sqrt2_series(double e) {
     double p = 1, t;
     for (int k = 2; fabs((t = pow(2, pow(2, -k))) - 1) > e && k < 2000; k++)
@@ -89,6 +99,7 @@ double sqrt2_series(double e) {
     return p;
 }
 
+// sqrt(2) через рекуррентный предел
 double sqrt2_limit(double e) {
     double x = -0.5, n;
     do {
@@ -99,6 +110,7 @@ double sqrt2_limit(double e) {
     return n;
 }
 
+// sqrt(2) как решение уравнения x^2 = 2
 double sqrt2_eq(double e) {
     double x = 1.5;
     while (fabs(x * x - 2) > e)
@@ -106,6 +118,7 @@ double sqrt2_eq(double e) {
     return x;
 }
 
+// gamma через ряд
 double gamma_series(double e) {
     double s = -M_PI * M_PI / 6, t;
     int k = 2;
@@ -118,6 +131,7 @@ double gamma_series(double e) {
     return s;
 }
 
+// gamma через предел: H_m - ln m
 double gamma_limit(double e) {
     double p = 0, c = 0;
     int m = 10;
@@ -132,6 +146,7 @@ double gamma_limit(double e) {
     return c;
 }
 
+// gamma через экстраполяцию (уравнение)
 double gamma_eq(double e) {
     double g1 = 0, g2 = 0;
     int n = 10000;
@@ -147,6 +162,7 @@ double gamma_eq(double e) {
     return 2 * g2 - g1;
 }
 
+// Вывести все три способа для выбранной константы
 void print_const(const char *name, double eps) {
     if (!strcmp(name, "e")) {
         printf("ряд: %.12f  предел: %.12f  ур: %.12f\n", e_series(eps), e_limit(eps), e_eq(eps));
