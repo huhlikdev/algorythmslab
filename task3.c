@@ -4,10 +4,12 @@
 #include <math.h>
 #include <string.h>
 
+// Сравнить два вещественных числа с точностью e
 int feq(double a, double b, double e) {
     return fabs(a - b) < e;
 }
 
+// Флаг -q: решения квадратного уравнения при всех перестановках
 void flag_q(double e, double c[3]) {
     int p[6][3] = {{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}};
     for (int k = 0; k < 6; k++) {
@@ -27,10 +29,12 @@ void flag_q(double e, double c[3]) {
     }
 }
 
+// Флаг -m: кратно ли a числу b
 void flag_m(long long a, long long b) {
     printf("%lld %s %lld\n", a, a % b == 0 ? "кратно" : "не кратно", b);
 }
 
+// Флаг -t: могут ли три числа быть сторонами прямоугольного треугольника
 void flag_t(double e, double s[3]) {
     for (int i = 0; i < 2; i++)
         for (int j = i + 1; j < 3; j++)
@@ -42,6 +46,7 @@ void flag_t(double e, double s[3]) {
     printf(feq(s[0] * s[0] + s[1] * s[1], s[2] * s[2], e) ? "Да, прямоугольный\n" : "Нет\n");
 }
 
+// Прочитать count вещественных чисел из argv[3..]
 int read_doubles(int argc, char **argv, double *out, int count) {
     for (int i = 0; i < count; i++) {
         char *end;
