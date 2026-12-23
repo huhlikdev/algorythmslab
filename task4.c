@@ -3,16 +3,19 @@
 #include <stdlib.h>
 #include <string.h>
 
+// Проверить, латинская ли буква
 int is_lat(int c) {
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
 }
 
+// Флаг -d: исключить арабские цифры
 void flag_d(FILE *fin, FILE *fout) {
     int c;
     while ((c = fgetc(fin)) != EOF)
         if (c < '0' || c > '9') fputc(c, fout);
 }
 
+// Флаг -i: для каждой строки — количество латинских букв
 void flag_i(FILE *fin, FILE *fout) {
     char line[4096];
     while (fgets(line, sizeof line, fin)) {
@@ -23,6 +26,7 @@ void flag_i(FILE *fin, FILE *fout) {
     }
 }
 
+// Флаг -s: для каждой строки — количество символов, отличных от латинских букв, цифр и пробела
 void flag_s(FILE *fin, FILE *fout) {
     char line[4096];
     while (fgets(line, sizeof line, fin)) {
@@ -36,6 +40,7 @@ void flag_s(FILE *fin, FILE *fout) {
     }
 }
 
+// Флаг -a: заменить нецифровые символы на их ASCII-код в 16-ричной системе
 void flag_a(FILE *fin, FILE *fout) {
     int c;
     while ((c = fgetc(fin)) != EOF)
