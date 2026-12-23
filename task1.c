@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+// Флаг -h: вывести натуральные числа до 100, кратные x
 void flag_h(long long x) {
     if (x == 0) {
         printf("На 0 делить нельзя\n");
@@ -17,6 +18,7 @@ void flag_h(long long x) {
     printf("\n");
 }
 
+// Флаг -p: проверить, простое ли число x
 void flag_p(long long x) {
     if (x < 2) {
         printf("%lld не простое и не составное\n", x);
@@ -31,6 +33,7 @@ void flag_p(long long x) {
     printf("%lld — %s\n", x, prime ? "простое" : "составное");
 }
 
+// Флаг -s: разбить число на 16-ричные цифры
 void flag_s(long long x) {
     if (x < 0) {
         printf("-");
@@ -47,6 +50,7 @@ void flag_s(long long x) {
         printf("%c%c", buf[n], n ? ' ' : '\n');
 }
 
+// Флаг -e: таблица степеней оснований 1..10, показатели 1..x
 void flag_e(long long x) {
     if (x < 1 || x > 10) {
         printf("x от 1 до 10\n");
@@ -63,6 +67,7 @@ void flag_e(long long x) {
     }
 }
 
+// Флаг -a: сумма натуральных чисел от 1 до x
 void flag_a(long long x) {
     if (x < 0) {
         printf("x < 0\n");
@@ -71,6 +76,7 @@ void flag_a(long long x) {
     printf("%lld\n", x * (x + 1) / 2);
 }
 
+// Флаг -f: факториал числа x
 void flag_f(long long x) {
     if (x < 0) {
         printf("x < 0\n");
